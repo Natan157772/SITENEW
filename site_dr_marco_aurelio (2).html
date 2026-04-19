@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Marco Aurélio França Alvarenga | Otorrinolaringologista</title>
+  <meta name="description" content="Consultório Dr. Marco Aurélio França Alvarenga - Otorrinolaringologista. Consultas particulares e por convênio, audiometria e análise eletroauditiva." />
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #0a3356;
+      --accent: #1ea7a1;
+      --bg: #f4f8fb;
+      --card: #ffffff;
+      --text: #1a2733;
+      --muted: #5d6d7c;
+      --border: #d9e4ee;
+      --shadow: 0 12px 35px rgba(15, 76, 129, 0.12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #eef5fb 0%, #f8fbfe 100%);
+      color: var(--text);
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.9);
+      border-bottom: 1px solid rgba(217, 228, 238, 0.8);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      font-size: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .menu {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .menu a:hover { color: var(--primary); }
+
+    .hero {
+      padding: 54px 0 32px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .hero-card, .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 34px;
+      background:
+        radial-gradient(circle at top right, rgba(30,167,161,0.14), transparent 30%),
+        linear-gradient(140deg, rgba(15,76,129,0.05), rgba(255,255,255,1));
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(15,76,129,0.09);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .3px;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.08;
+    }
+
+    .hero h2 span { color: var(--primary); }
+
+    .hero .sub {
+      margin: 0 0 24px;
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .btn {
+      border: 0;
+      cursor: pointer;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(15, 76, 129, 0.24);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.78);
+      border: 1px solid var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .side-card {
+      padding: 28px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      background:
+        linear-gradient(180deg, rgba(15,76,129,0.98), rgba(10,51,86,0.98));
+      color: white;
+    }
+
+    .side-card h3 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.2;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .info-item {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .info-item small {
+      display: block;
+      font-size: 12px;
+      letter-spacing: .3px;
+      opacity: .8;
+      margin-bottom: 6px;
+    }
+
+    .info-item strong {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    section {
+      padding: 22px 0 10px;
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 31px;
+      color: var(--primary-dark);
+    }
+
+    .section-sub {
+      margin: 0 0 24px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 76ch;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .panel {
+      padding: 26px;
+    }
+
+    .panel h3 {
+      margin-top: 0;
+      font-size: 22px;
+      color: var(--primary-dark);
+    }
+
+    .list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .list li {
+      padding: 15px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #fbfdff;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      background: var(--card);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .service-card h4 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--primary-dark);
+    }
+
+    .service-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .booking-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 24px;
+      align-items: start;
+      margin-top: 8px;
+    }
+
+    .contact-box {
+      display: grid;
+      gap: 16px;
+    }
+
+    .contact-card {
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: #fafdff;
+    }
+
+    .contact-card h4 {
+      margin: 0 0 8px;
+      color: var(--primary-dark);
+      font-size: 18px;
+    }
+
+    .contact-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field label {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--primary-dark);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 14px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .field textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(15, 76, 129, 0.08);
+    }
+
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      padding: 14px 16px;
+      background: #f6fbff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .success {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #e8fbf7;
+      border: 1px solid #b9ede4;
+      color: #12665f;
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 38px 0 48px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .muted-line {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .crm {
+      color: rgba(255,255,255,0.85);
+      font-size: 14px;
+      margin-top: -8px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .grid-2,
+      .booking-wrap,
+      .services {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .menu {
+        justify-content: flex-start;
+      }
+
+      .hero-card,
+      .panel,
+      .side-card {
+        padding: 22px;
+      }
+
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h2 {
+        font-size: 30px;
+      }
+
+      .section-title {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-badge">✚</div>
+        <div>
+          <h1>Dr. Marco Aurélio França Alvarenga</h1>
+          <p>Otorrinolaringologista</p>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <a href="#inicio">Início</a>
+        <a href="#consultorio">Consultório</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#agendamento">Agendamento</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-card">
+          <span class="eyebrow">Atendimento humanizado e especializado</span>
+          <h2>Dr. <span>Marco Aurélio França Alvarenga</span></h2>
+          <p class="sub">
+            Otorrinolaringologista com atendimento em consultório para consultas particulares, convênios,
+            audiometria, análise eletroauditiva e revisões. Um espaço pensado para oferecer acolhimento,
+            organização e praticidade no seu atendimento.
+          </p>
+
+          <div class="actions">
+            <a class="btn btn-primary" href="#agendamento">Agendar consulta</a>
+            <a class="btn btn-secondary" href="https://wa.me/5522999221433" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>2ª a 6ª</strong>
+              <span>Atendimento de segunda a sexta-feira</span>
+            </div>
+            <div class="stat">
+              <strong>16:30 às 18:00</strong>
+              <span>Horário reservado para consultas</span>
+            </div>
+            <div class="stat">
+              <strong>CRM 52186163</strong>
+              <span>Especialidade em Otorrinolaringologia</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel side-card">
+          <div>
+            <h3>Consultório Dr. Marco Aurélio França Alvarenga</h3>
+            <p class="crm">CRM 52186163 • Otorrinolaringologista</p>
+          </div>
+
+          <div class="info-list">
+            <div class="info-item">
+              <small>Endereço</small>
+              <strong>Av. Sete de Setembro, 505, sala 304</strong>
+            </div>
+            <div class="info-item">
+              <small>Contato principal</small>
+              <strong>(22) 99922-1433</strong>
+            </div>
+            <div class="info-item">
+              <small>Contato alternativo</small>
+              <strong>(22) 2722-5358</strong>
+            </div>
+            <div class="info-item">
+              <small>Convênios</small>
+              <strong>Ases • Ases Junior • Unimed</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="consultorio">
+      <div class="container">
+        <h2 class="section-title">Sobre o consultório</h2>
+        <p class="section-sub">
+          O site foi estruturado para apresentar as informações principais do consultório, os tipos de atendimento,
+          os convênios aceitos e um formulário prático de pré-agendamento para facilitar o contato com o paciente.
+        </p>
+
+        <div class="grid-2">
+          <div class="panel">
+            <h3>Informações principais</h3>
+            <ul class="list">
+              <li><strong>Médico:</strong> Dr. Marco Aurélio França Alvarenga</li>
+              <li><strong>Especialidade:</strong> Otorrinolaringologista</li>
+              <li><strong>CRM:</strong> 52186163</li>
+              <li><strong>Endereço:</strong> Av. Sete de Setembro, 505, sala 304</li>
+              <li><strong>Horário de atendimento:</strong> 2ª a 6ª, das 16:30 às 18:00</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h3>Convênios e modalidades</h3>
+            <ul class="list">
+              <li><strong>Consulta Particular</strong></li>
+              <li><strong>Consulta Ases</strong></li>
+              <li><strong>Consulta Ases Junior</strong></li>
+              <li><strong>Consulta Unimed</strong></li>
+              <li><strong>Revisão</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container">
+        <h2 class="section-title">Serviços oferecidos</h2>
+        <p class="section-sub">
+          Atendimento focado em avaliação clínica, acompanhamento e exames auditivos, com organização clara para cada tipo de paciente.
+        </p>
+
+        <div class="services">
+          <div class="service-card">
+            <h4>Consultas particulares</h4>
+            <p>Atendimento para pacientes particulares com formulário dedicado contendo nome, data de nascimento, encaminhamento e celular.</p>
+          </div>
+          <div class="service-card">
+            <h4>Consultas por convênio</h4>
+            <p>Atendimento para pacientes dos planos Ases, Ases Junior e Unimed com coleta de nome, nascimento, carteirinha e contato.</p>
+          </div>
+          <div class="service-card">
+            <h4>Audiometria</h4>
+            <p>Exame voltado à avaliação auditiva, com apresentação clara no site para facilitar a identificação do serviço.</p>
+          </div>
+          <div class="service-card">
+            <h4>Análise eletroauditiva</h4>
+            <p>Área destacada dentro dos serviços para ampliar a compreensão dos pacientes sobre os atendimentos disponíveis.</p>
+          </div>
+          <div class="service-card">
+            <h4>Revisões</h4>
+            <p>Espaço para acompanhamento e retornos, mantendo o paciente com um caminho simples para novo agendamento.</p>
+          </div>
+          <div class="service-card">
+            <h4>Contato rápido</h4>
+            <p>Integração com WhatsApp e telefones visíveis para facilitar o primeiro contato e a confirmação da consulta.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="agendamento">
+      <div class="container">
+        <h2 class="section-title">Pré-agendamento de consulta</h2>
+        <p class="section-sub">
+          Escolha o tipo de atendimento para preencher somente os campos necessários. Os horários são exibidos de acordo com os dias úteis disponíveis.
+        </p>
+
+        <div class="booking-wrap">
+          <div class="panel contact-box">
+            <div class="contact-card">
+              <h4>Horários disponíveis</h4>
+              <p>Atendimento de segunda a sexta-feira, das 16:30 às 18:00.</p>
+            </div>
+            <div class="contact-card">
+              <h4>Convênios aceitos</h4>
+              <p>Ases, Ases Junior e Unimed.</p>
+            </div>
+            <div class="contact-card" id="contato">
+              <h4>Contatos</h4>
+              <p>
+                WhatsApp: <a href="https://wa.me/5522999221433" target="_blank" rel="noopener noreferrer"><strong>(22) 99922-1433</strong></a><br>
+                Telefone: <strong>(22) 2722-5358</strong><br>
+                Endereço: <strong>Av. Sete de Setembro, 505, sala 304</strong>
+              </p>
+            </div>
+            <div class="note">
+              Este formulário funciona como um pré-agendamento visual para o site. Os dados podem ser enviados por WhatsApp a partir do botão final.
+            </div>
+          </div>
+
+          <div class="panel">
+            <form id="appointmentForm">
+              <div class="field">
+                <label for="tipoConsulta">Tipo de atendimento</label>
+                <select id="tipoConsulta" required>
+                  <option value="">Selecione</option>
+                  <option value="particular">Consulta Particular</option>
+                  <option value="plano">Consulta por Plano</option>
+                  <option value="audiometria">Audiometria</option>
+                  <option value="analise">Análise Eletroauditiva</option>
+                  <option value="revisao">Revisão</option>
+                </select>
+              </div>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="nome">Nome</label>
+                  <input type="text" id="nome" placeholder="Digite o nome do paciente" required>
+                </div>
+                <div class="field">
+                  <label for="nascimento">Data de nascimento</label>
+                  <input type="date" id="nascimento" required>
+                </div>
+              </div>
+
+              <div id="planoFields" class="field-grid" style="display:none;">
+                <div class="field">
+                  <label for="plano">Plano</label>
+                  <select id="plano">
+                    <option value="">Selecione o plano</option>
+                    <option value="Ases">Ases</option>
+                    <option value="Ases Junior">Ases Junior</option>
+                    <option value="Unimed">Unimed</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="carteirinha">Número da carteirinha</label>
+                  <input type="text" id="carteirinha" placeholder="Digite o número da carteirinha">
+                </div>
+              </div>
+
+              <div id="particularFields" class="field" style="display:none;">
+                <label for="encaminhamento">Encaminhamento</label>
+                <input type="text" id="encaminhamento" placeholder="Informe o encaminhamento, se houver">
+              </div>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="celular">Celular</label>
+                  <input type="tel" id="celular" placeholder="(00) 00000-0000" required>
+                </div>
+                <div class="field">
+                  <label for="dataConsulta">Data da consulta</label>
+                  <input type="date" id="dataConsulta" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="horario">Horário</label>
+                <select id="horario" required>
+                  <option value="">Selecione uma data primeiro</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="observacoes">Observações</label>
+                <textarea id="observacoes" placeholder="Adicione alguma informação importante, se necessário"></textarea>
+              </div>
+
+              <div class="success" id="successMessage">Pré-agendamento montado com sucesso. Agora é só enviar pelo WhatsApp.</div>
+
+              <button type="submit" class="btn btn-primary">Montar mensagem para WhatsApp</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Consultório Dr. Marco Aurélio França Alvarenga</strong><br>
+      <span class="muted-line">Otorrinolaringologista • CRM 52186163 • Av. Sete de Setembro, 505, sala 304</span><br>
+      <span class="muted-line">Contatos: (22) 99922-1433 • (22) 2722-5358</span>
+    </div>
+  </footer>
+
+  <script>
+    const tipoConsulta = document.getElementById('tipoConsulta');
+    const planoFields = document.getElementById('planoFields');
+    const particularFields = document.getElementById('particularFields');
+    const dataConsulta = document.getElementById('dataConsulta');
+    const horario = document.getElementById('horario');
+    const form = document.getElementById('appointmentForm');
+    const successMessage = document.getElementById('successMessage');
+
+    const slots = ['16:30', '16:45', '17:00', '17:15', '17:30', '17:45'];
+
+    function toggleFields() {
+      const value = tipoConsulta.value;
+      planoFields.style.display = value === 'plano' ? 'grid' : 'none';
+      particularFields.style.display = value === 'particular' ? 'grid' : 'none';
+    }
+
+    function isWeekday(dateString) {
+      const date = new Date(dateString + 'T12:00:00');
+      const day = date.getDay();
+      return day >= 1 && day <= 5;
+    }
+
+    function updateSlots() {
+      const dateValue = dataConsulta.value;
+      horario.innerHTML = '';
+
+      if (!dateValue) {
+        horario.innerHTML = '<option value="">Selecione uma data primeiro</option>';
+        return;
+      }
+
+      if (!isWeekday(dateValue)) {
+        horario.innerHTML = '<option value="">Atendimento apenas de 2ª a 6ª</option>';
+        return;
+      }
+
+      horario.innerHTML = '<option value="">Selecione o horário</option>';
+      slots.forEach(slot => {
+        const option = document.createElement('option');
+        option.value = slot;
+        option.textContent = slot;
+        horario.appendChild(option);
+      });
+    }
+
+    tipoConsulta.addEventListener('change', toggleFields);
+    dataConsulta.addEventListener('change', updateSlots);
+
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+    dataConsulta.min = `${yyyy}-${mm}-${dd}`;
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const tipo = tipoConsulta.options[tipoConsulta.selectedIndex]?.text || '';
+      const nome = document.getElementById('nome').value.trim();
+      const nascimento = document.getElementById('nascimento').value;
+      const plano = document.getElementById('plano').value.trim();
+      const carteirinha = document.getElementById('carteirinha').value.trim();
+      const encaminhamento = document.getElementById('encaminhamento').value.trim();
+      const celular = document.getElementById('celular').value.trim();
+      const data = dataConsulta.value;
+      const hora = horario.value;
+      const observacoes = document.getElementById('observacoes').value.trim();
+
+      if (!isWeekday(data)) {
+        alert('Selecione uma data entre segunda e sexta-feira.');
+        return;
+      }
+
+      let mensagem = `Olá, gostaria de solicitar um pré-agendamento.%0A%0A`;
+      mensagem += `Tipo de atendimento: ${tipo}%0A`;
+      mensagem += `Nome: ${nome}%0A`;
+      mensagem += `Data de nascimento: ${nascimento}%0A`;
+
+      if (tipoConsulta.value === 'particular') {
+        mensagem += `Encaminhamento: ${encaminhamento || 'Não informado'}%0A`;
+      }
+
+      if (tipoConsulta.value === 'plano') {
+        mensagem += `Plano: ${plano}%0A`;
+        mensagem += `Número da carteirinha: ${carteirinha}%0A`;
+      }
+
+      mensagem += `Celular: ${celular}%0A`;
+      mensagem += `Data desejada: ${data}%0A`;
+      mensagem += `Horário desejado: ${hora}%0A`;
+
+      if (observacoes) {
+        mensagem += `Observações: ${observacoes}%0A`;
+      }
+
+      successMessage.style.display = 'block';
+      window.open(`https://wa.me/5522999221433?text=${mensagem}`, '_blank');
+    });
+  </script>
+</body>
+</html>
